@@ -1,76 +1,72 @@
-"""ScriptSense web app: python app.py"""
-import html
+"""Chat server: uvicorn server:app"""
+import json
 import logging
 import os
+from pathlib import Path
 
-import gradio as gr
+from fastapi import FastAPI
+from fastapi.responses import FileResponse, StreamingResponse
+from pydantic import BaseModel, Field
 
-import config
+from chat_logic import find_movie, find_section, natural
 from generator import Generator
 from retriever import Retriever
 
-CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap');
-.gradio-container {max-width: 1050px !important; margin: auto !important}
-#head {background: #2b1740; padding: 22px 28px; border-radius: 8px}
-#head * {color: #fff !important}
-#head h1 {font-family: 'Courier Prime', monospace; font-size: 2.6rem}
-#ask {background: #ff5c8a; color: #2b1740; border: 0; font-weight: 700}
-.scene {background: #fff; color: #222; border: 1px solid #ccc; border-left: 34px solid #2b1740;
-        padding: 14px 20px; margin-bottom: 12px; font-family: 'Courier Prime', monospace}
-.scene h3 {color: #222 !important; margin: 0; font-size: 1rem; text-align: center}
-.scene p {color: #222; font-size: .9rem}
-.scene a {color: #6b2fa0 !important; font-size: .8rem}
-"""
-
-retriever = Retriever()
-generator = Generator()
+SHOW_SOURCES = os.getenv("SHOW_SOURCES", "1") == "1"
+app = FastAPI()
+retriever, generator = Retriever(), Generator()
 
 
-def scene_cards(scenes):
-    return "".join(f"""
-<article class="scene">
-  <h3>[{n}] {html.escape(s['title'])}</h3>
-  <p>{html.escape(s['text'])}</p>
-  <a href="{html.escape(s['source'])}" target="_blank">Open source page</a>
-</article>""" for n, s in enumerate(scenes, 1))
+class Message(BaseModel):
+    role: str = Field(pattern="^(user|assistant)$")
+    content: str = Field(max_length=4000)
 
 
-def ask(query, movie, section):
-    if not query.strip():
-        yield "Type a question first.", ""
+class Chat(BaseModel):
+    message: str = Field(min_length=1, max_length=500)
+    history: list[Message] = Field(default=[], max_length=6)
+    movie: str | None = None
+
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "static" / "index.html")
+
+
+def reply(chat):
+    named, matched = find_movie(chat.message, retriever.titles)
+    movie = named or (chat.movie if chat.movie in retriever.titles else None)
+    if not movie:
+        yield {"text": "Which movie do you mean? Type its name. "
+                       "If you already did, I don't have it yet."}
         return
-    scenes = retriever.search(query, movie, section)
-    if not scenes:
-        yield "No scenes found. Try another part of the movie.", ""
-        return
-    cards = scene_cards(scenes)
-    yield "Writing the answer…", cards
-    try:
-        for answer in generator.stream(query, scenes):
-            yield answer, cards
-    except Exception:
-        logging.exception("Generation failed")
-        yield "The model could not answer. The scenes are still shown below.", cards
+
+    previous = next((m.content for m in reversed(chat.history) if m.role == "user"), "")
+    query = chat.message
+    if named and chat.message.strip(" ?!.").lower() == matched.lower():
+        query = previous if not chat.movie and previous else "What is this movie about?"
+    section = find_section(query)
+    # add the last question so follow-ups like "why did he do that?" can be searched
+    same_movie = not named or named == chat.movie
+    search = f"{previous} {query}" if same_movie and chat.movie else query
+    scenes = retriever.search(search, movie, section)
+
+    meta = {"movie": movie, "name": natural(movie)}
+    if SHOW_SOURCES:
+        meta["sources"] = [s["text"] for s in scenes]
+    yield meta
+    history = [m.model_dump() for m in chat.history] if same_movie else []
+    for answer in generator.stream(query, scenes, history):
+        yield {"text": answer}
 
 
-with gr.Blocks(css=CSS, title="ScriptSense",
-               theme=gr.themes.Soft(primary_hue="purple")) as demo:
-    gr.Markdown("# ScriptSense\nAsk about a movie and see the scenes behind the answer.",
-                elem_id="head")
-    query = gr.Textbox(label="Your question",
-                       placeholder="Pick a movie, then ask what happens")
-    with gr.Row():
-        movie = gr.Dropdown([config.ALL_MOVIES] + retriever.titles,
-                            value=config.ALL_MOVIES, label="Movie")
-        section = gr.Radio(config.SECTIONS, value="Anywhere", label="Part of the movie")
-    button = gr.Button("Ask", elem_id="ask")
-    gr.Examples(["What does the main character want?", "Where does the story take place?"],
-                inputs=query)
-    answer = gr.Markdown()
-    scenes = gr.HTML()
-    button.click(ask, [query, movie, section], [answer, scenes])
-    query.submit(ask, [query, movie, section], [answer, scenes])
-
-if __name__ == "__main__":
-    demo.queue().launch(share=os.getenv("SHARE") == "1")
+@app.post("/chat")
+def chat_endpoint(chat: Chat):
+    def lines():
+        try:
+            for item in reply(chat):
+                yield json.dumps(item) + "\n"
+        except Exception:
+            logging.exception("Chat failed")
+            yield json.dumps({"text": "Something went wrong. Please try again."}) + "\n"
+    return StreamingResponse(lines(), media_type="application/x-ndjson")
