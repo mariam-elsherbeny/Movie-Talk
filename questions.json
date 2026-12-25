@@ -1,0 +1,102 @@
+[
+  {
+    "question": "Which college does Kat want to attend?",
+    "movie": "10 Things I Hate About You",
+    "answer_contains": "Sarah Lawrence"
+  },
+  {
+    "question": "What wiped out most of humanity?",
+    "movie": "12 Monkeys",
+    "answer_contains": "virus"
+  },
+  {
+    "question": "What traps Aron's arm?",
+    "movie": "127 Hours",
+    "answer_contains": "boulder"
+  },
+  {
+    "question": "What sport did Mike play in high school?",
+    "movie": "17 Again",
+    "answer_contains": "basketball"
+  },
+  {
+    "question": "What is the ship's computer called?",
+    "movie": "2001: A Space Odyssey",
+    "answer_contains": "HAL"
+  },
+  {
+    "question": "Where does Tom work?",
+    "movie": "500 Days of Summer",
+    "answer_contains": "greeting card"
+  },
+  {
+    "question": "What kind of vessel sinks?",
+    "movie": "Abyss, The",
+    "answer_contains": "submarine"
+  },
+  {
+    "question": "What does the doctor ask not to be called?",
+    "movie": "Airplane",
+    "answer_contains": "Shirley"
+  },
+  {
+    "question": "What is the little girl called?",
+    "movie": "Aliens",
+    "answer_contains": "Newt"
+  },
+  {
+    "question": "Who is jealous of Mozart?",
+    "movie": "Amadeus",
+    "answer_contains": "Salieri"
+  },
+  {
+    "question": "What does Ricky film floating in the wind?",
+    "movie": "American Beauty",
+    "answer_contains": "bag"
+  },
+  {
+    "question": "Which band does Bateman talk about?",
+    "movie": "American Psycho",
+    "answer_contains": "Huey Lewis"
+  },
+  {
+    "question": "What is heading toward Earth?",
+    "movie": "Armageddon",
+    "answer_contains": "asteroid"
+  },
+  {
+    "question": "What is the dog's name?",
+    "movie": "As Good As It Gets",
+    "answer_contains": "Verdell"
+  },
+  {
+    "question": "What mineral are the humans mining?",
+    "movie": "Avatar",
+    "answer_contains": "unobtanium"
+  },
+  {
+    "question": "What is the murder weapon?",
+    "movie": "Basic Instinct",
+    "answer_contains": "ice pick"
+  },
+  {
+    "question": "What does Craig find behind the cabinet?",
+    "movie": "Being John Malkovich",
+    "answer_contains": "portal"
+  },
+  {
+    "question": "What did the intruders ruin?",
+    "movie": "Big Lebowski, The",
+    "answer_contains": "rug"
+  },
+  {
+    "question": "Which ballet is being staged?",
+    "movie": "Black Swan",
+    "answer_contains": "Swan Lake"
+  },
+  {
+    "question": "What test detects replicants?",
+    "movie": "Blade Runner",
+    "answer_contains": "Voight"
+  }
+]

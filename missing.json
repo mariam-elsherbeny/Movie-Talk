@@ -1,0 +1,262 @@
+[
+  {
+    "question": "What is the name of the ship?",
+    "movie": "Alien",
+    "reason": "phrase not found"
+  },
+  {
+    "question": "What is the cat called?",
+    "movie": "Alien",
+    "reason": "phrase not found"
+  },
+  {
+    "question": "What part makes time travel possible?",
+    "movie": "Back to the Future",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What prize does Nash receive?",
+    "movie": "Beautiful Mind, A",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does Wallace shout for at the end?",
+    "movie": "Braveheart",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Why are the students at school on Saturday?",
+    "movie": "Breakfast Club, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the name of the trophy McQueen wants?",
+    "movie": "Cars",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the name of Rick's piano player?",
+    "movie": "Casablanca",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does Chuck name the volleyball?",
+    "movie": "Cast Away",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is Gittes' job about water?",
+    "movie": "Chinatown",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the heroine's name?",
+    "movie": "Clueless",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What do the other parents have instead of eyes?",
+    "movie": "Coraline",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who is Gotham's district attorney?",
+    "movie": "Dark Knight, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What Latin phrase does Keating teach?",
+    "movie": "Dead Poets Society",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Which building is taken over?",
+    "movie": "Die Hard",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is Django's wife called?",
+    "movie": "Django Unchained",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the name of the man in the rabbit suit?",
+    "movie": "Donnie Darko",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does E.T. want to do?",
+    "movie": "E.T.",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What machine is used to dispose of a body?",
+    "movie": "Fargo",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the first rule?",
+    "movie": "Fight Club",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is life compared to?",
+    "movie": "Forrest Gump",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is used to identify people?",
+    "movie": "Gattaca",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the giant monster made of?",
+    "movie": "Ghostbusters",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who is the new emperor?",
+    "movie": "Gladiator",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What animal's head is found in a bed?",
+    "movie": "Godfather, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Where does Will work as a janitor?",
+    "movie": "Good Will Hunting",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Which town does Phil get stuck in?",
+    "movie": "Groundhog Day",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What object does Cobb use to test reality?",
+    "movie": "Inception",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is Indy searching for?",
+    "movie": "Indiana Jones and the Raiders of the Lost Ark",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What do they travel through to reach another galaxy?",
+    "movie": "Interstellar",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What do they need that is bigger?",
+    "movie": "Jaws",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What news does Juno have to share?",
+    "movie": "Juno",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What preserved the dinosaur DNA?",
+    "movie": "Jurassic Park",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who makes the Bride's sword?",
+    "movie": "Kill Bill Volume 1 & 2",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What kind of club does Sebastian want to open?",
+    "movie": "La La Land",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does Leonard use to remember things?",
+    "movie": "Memento",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is a Quarter Pounder called in France?",
+    "movie": "Pulp Fiction",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who is Rocky's opponent?",
+    "movie": "Rocky",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the theme of the murders?",
+    "movie": "Seven",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does Andy use to dig the tunnel?",
+    "movie": "Shawshank Redemption, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What word does Danny write?",
+    "movie": "Shining, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Where does Shrek live?",
+    "movie": "Shrek",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What did Lecter eat with the liver?",
+    "movie": "Silence of the Lambs",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What does Cole say he sees?",
+    "movie": "Sixth Sense, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What were the twins' names?",
+    "movie": "Social Network, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who is the Terminator looking for?",
+    "movie": "Terminator",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the name of the necklace?",
+    "movie": "Titanic",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "Who is the new toy?",
+    "movie": "Toy Story",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the name of the show's creator?",
+    "movie": "Truman Show, The",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What lifts the house?",
+    "movie": "Up",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What instrument does Andrew play?",
+    "movie": "Whiplash",
+    "reason": "movie not scraped"
+  },
+  {
+    "question": "What is the rabbit's name?",
+    "movie": "Zootropolis",
+    "reason": "movie not scraped"
+  }
+]

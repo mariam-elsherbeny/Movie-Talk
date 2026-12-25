@@ -1,8 +1,9 @@
-accelerate>=0.30
-gradio>=5,<6
+beautifulsoup4
+fastapi
 numpy>=1.26
 pandas>=2.1
 pyarrow>=15
+requests
 sentence-transformers>=3,<6
 torch>=2.2
-transformers>=4.45,<5
+uvicorn
