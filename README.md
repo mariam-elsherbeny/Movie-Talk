@@ -1,5 +1,4 @@
-# ScriptSense
-
+# MovieTalk
 Ask questions about movies and see the script scenes behind each answer (retrieval-augmented generation).
 
 ```mermaid
