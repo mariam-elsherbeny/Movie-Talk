@@ -1,5 +1,4 @@
-# ScriptSense
-
+# MovieTalk
 Ask questions about movies and see the script scenes behind each answer (retrieval-augmented generation).
 
 ```mermaid
@@ -7,6 +6,8 @@ flowchart LR
   A[Scripts] --> B[Chunks] --> C[MiniLM embeddings]
   Q[Question + filters] --> C --> D[Top 20] --> R[Cross-encoder rerank] --> E[Top 4] --> F[Qwen2.5] --> G[Cited answer]
 ```
+
+<img width="743" height="503" alt="image" src="https://github.com/user-attachments/assets/81554476-4bb1-4367-9632-978be7120408" />
 
 ## How it works
 
