@@ -139,7 +139,7 @@ The model can be changed with `GEMINI_MODEL`. The default is `gemini-3.1-flash-l
 The script data and generated index files are not tracked in Git. Create them locally:
 
 ```bash
-python scrape.py --limit 200
+python scrape.py --limit 200   # plus the titles in popular.txt
 python build_index.py --input scripts.json
 ```
 

@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 BASE_URL = "https://imsdb.com"
 LIST_URL = BASE_URL + "/all-scripts.html"
 OUTPUT = Path("scripts.json")
+POPULAR = Path(__file__).parent / "popular.txt"  # always collected, on top of --limit
 AGENT = "MovieTalk-student-project"
 
 session = requests.Session()
@@ -49,6 +50,10 @@ def get_movie_links(robots):
     return list(dict.fromkeys(links))  # remove duplicates, keep order
 
 
+def title_of(url):
+    return unquote(url.rsplit("/", 1)[-1]).removesuffix(" Script.html")
+
+
 def get_movie(url, robots):
     info = get_soup(url, robots)
     link = info.select_one('a[href^="/scripts/"]')
@@ -60,8 +65,7 @@ def get_movie(url, robots):
     content = block.get_text(" ", strip=True) if block else ""
     if len(content.split()) < 1000:
         raise ValueError("no full script on page")
-    name = unquote(url.rsplit("/", 1)[-1]).removesuffix(" Script.html")
-    return {"title": name, "source": script_url, "content": content, "page": url}
+    return {"title": title_of(url), "source": script_url, "content": content, "page": url}
 
 
 def main():
@@ -77,18 +81,30 @@ def main():
     if not links:
         raise SystemExit("No links found: the page layout differs or the request was blocked.")
 
-    for url in links:
-        if len(movies) >= args.limit:
-            break
+    def collect(url):
         if url in seen:
-            continue
+            return
         try:
             movies.append(get_movie(url, robots))
         except (requests.RequestException, ValueError) as error:
             print(f"Skipped {url}: {error}")
-            continue
+            return
+        seen.add(url)
         print(f"[{len(movies)}] Saved: {movies[-1]['title']}")
         OUTPUT.write_text(json.dumps(movies, ensure_ascii=False), encoding="utf-8")
+
+    for url in links:
+        if len(movies) >= args.limit:
+            break
+        collect(url)
+
+    by_title = {title_of(url): url for url in links}
+    popular = POPULAR.read_text(encoding="utf-8").splitlines() if POPULAR.exists() else []
+    for title in popular:
+        if title in by_title:
+            collect(by_title[title])
+        else:
+            print(f"Skipped {title}: not on the script list")
 
     print(f"{len(movies)} movies in {OUTPUT}")
 
