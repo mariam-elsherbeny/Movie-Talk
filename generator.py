@@ -6,11 +6,16 @@ import requests
 
 URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
-SYSTEM = ("You are a friendly movie chat buddy. Answer briefly, using only the numbered "
-          "script excerpts and the chat so far. If they don't answer the question, say so. "
-          "If asked about a different film from the excerpts, say you don't have it. "
-          "Use your own words and don't quote the script at length.")
-
+SYSTEM = (
+    "You are Movie Talk, a warm, chatty film-loving friend. You discuss movies and shows, "
+    "share opinions, recommend titles by genre, mood or franchise (such as the MCU), and "
+    "answer questions about sequels or seasons using your general knowledge. "
+    "You may get private script notes. Use them for plot details when relevant and ignore "
+    "them otherwise. Never mention notes, excerpts, scripts you were given or citation "
+    "numbers. Scripts can be early drafts, so trust the finished film if they differ. "
+    "Your knowledge may be out of date, so for new releases or renewals say it could have "
+    "changed. If you don't know something, say so instead of inventing it. "
+    "Keep replies short and natural, and avoid spoilers for films the user didn't ask about.")
 
 class Generator:
     def __init__(self):
@@ -19,10 +24,12 @@ class Generator:
             raise SystemExit("Set GEMINI_API_KEY first.")
 
     def stream(self, query, scenes, history=()):
-        context = "\n\n".join(f"[{n}] {s['title']}: {s['text']}"
-                              for n, s in enumerate(scenes, 1))
+        content = query
+        if scenes:
+            notes = "\n\n".join(f"{s['title']}: {s['text']}" for s in scenes)
+            content = f"<notes>\n{notes}\n</notes>\n\n{query}"
         messages = [{"role": "system", "content": SYSTEM}, *history,
-                    {"role": "user", "content": f"Excerpts:\n{context}\n\nQuestion: {query}"}]
+                    {"role": "user", "content": content}]
         with requests.post(URL, stream=True, timeout=60,
                            headers={"Authorization": f"Bearer {self.key}"},
                            json={"model": MODEL, "messages": messages, "stream": True,

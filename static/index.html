@@ -51,7 +51,7 @@ function reset() {
   session++; history = []; movie = null; busy = false;
   log.replaceChildren();
   status.textContent = "online";
-  bubble("bot", "Hey! Which movie do you want to talk about?");
+  bubble("bot", "Hey! Ask me about a movie, or what to watch next.");
 }
 
 async function send() {
@@ -94,7 +94,7 @@ async function send() {
   }
   if (mine !== session) return;
   if (answer) history = [...history, {role: "user", content: message},
-    {role: "assistant", content: answer.slice(0, 4000)}].slice(-6);
+    {role: "assistant", content: answer.slice(0, 4000)}].slice(-12);
   else if (p.textContent === "…") p.textContent = "No answer came back. Please try again.";
   status.textContent = "online";
   busy = false;

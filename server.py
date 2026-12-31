@@ -2,6 +2,7 @@
 import json
 import logging
 import os
+import re
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -9,6 +10,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
 from chat_logic import find_movie, find_section, natural
+from config import CHUNK_OVERLAP
 from generator import Generator
 from retriever import Retriever
 
@@ -24,7 +26,7 @@ class Message(BaseModel):
 
 class Chat(BaseModel):
     message: str = Field(min_length=1, max_length=500)
-    history: list[Message] = Field(default=[], max_length=6)
+    history: list[Message] = Field(default=[], max_length=12)
     movie: str | None = None
 
 
@@ -33,30 +35,38 @@ def home():
     return FileResponse(Path(__file__).parent / "static" / "index.html")
 
 
+def widen(scene):
+    """Join a matching chunk with the chunks just before and after it."""
+    df = retriever.df
+    near = df[(df["title"] == scene["title"]) & df["part"].between(
+        scene["part"] - 1, scene["part"] + 1)].sort_values("part")
+    words = []
+    for i, text in enumerate(near["text"]):
+        words += text.split()[CHUNK_OVERLAP if i else 0:]
+    return {**scene, "text": " ".join(words)}
+
+
 def reply(chat):
-    named, matched = find_movie(chat.message, retriever.titles)
+    named, _ = find_movie(chat.message, retriever.titles)
     movie = named or (chat.movie if chat.movie in retriever.titles else None)
-    if not movie:
-        yield {"text": "Which movie do you mean? Type its name. "
-                       "If you already did, I don't have it yet."}
-        return
+    history = [m.model_dump() for m in chat.history]
+    scenes = []
+    # recommendations don't need script scenes
+    if movie and not re.search(r"\b(recommend|suggest)", chat.message, re.IGNORECASE):
+        previous = next((m.content for m in reversed(chat.history) if m.role == "user"), "")
+        follow_up = chat.movie == movie
+        search = f"{previous} {chat.message}" if follow_up else chat.message
+        hits = retriever.search(search, movie, find_section(chat.message), k=5)
+        scenes = [widen(hit) for hit in hits]
 
-    previous = next((m.content for m in reversed(chat.history) if m.role == "user"), "")
-    query = chat.message
-    if named and chat.message.strip(" ?!.").lower() == matched.lower():
-        query = previous if not chat.movie and previous else "What is this movie about?"
-    section = find_section(query)
-    # add the last question so follow-ups like "why did he do that?" can be searched
-    same_movie = not named or named == chat.movie
-    search = f"{previous} {query}" if same_movie and chat.movie else query
-    scenes = retriever.search(search, movie, section)
-
-    meta = {"movie": movie, "name": natural(movie)}
-    if SHOW_SOURCES:
+    meta = {}
+    if movie:
+        meta = {"movie": movie, "name": natural(movie)}
+    if scenes and SHOW_SOURCES:
         meta["sources"] = [s["text"] for s in scenes]
-    yield meta
-    history = [m.model_dump() for m in chat.history] if same_movie else []
-    for answer in generator.stream(query, scenes, history):
+    if meta:
+        yield meta
+    for answer in generator.stream(chat.message, scenes, history):
         yield {"text": answer}
 
 
