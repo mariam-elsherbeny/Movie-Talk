@@ -38,7 +38,7 @@ The system follows a retrieval-augmented generation pipeline:
 
 `User query → Movie detection → Embedding retrieval → Cross-encoder reranking → Context expansion → Gemini response`
 
-1. **Script collection:** `scrape.py` collects available movie scripts from IMSDb, checks `robots.txt`, and saves the collected data to `scripts.json`.
+1. **Script collection:** `scrape.py` collects available movie scripts from IMSDb, checks `robots.txt`, and saves the collected data to `scripts.json`. It also collects the titles listed in `popular.txt`, on top of the `--limit` count.
 2. **Chunking and indexing:** `build_index.py` divides scripts into 100-word chunks with a 20-word overlap. Metadata is stored in `chunks.parquet`, while normalized embeddings are saved in `embeddings.npy`.
 3. **Embedding retrieval:** `retriever.py` uses `all-MiniLM-L6-v2` to retrieve up to 20 candidate chunks.
 4. **Reranking:** `cross-encoder/ms-marco-MiniLM-L-6-v2` reranks candidates to select the most relevant passages.
